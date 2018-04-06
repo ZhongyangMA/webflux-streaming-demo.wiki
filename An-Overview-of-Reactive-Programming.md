@@ -4,12 +4,12 @@
 <h1>Relationships between new version tools </h1>
 <p>If you are following the Java community, you may notice that the reactive programming is not something new, it's been around for a while. But in these years, it seems to be getting more and more popular. Recently, Java community released many new tools around this theme, which can be confusing sometimes. In this article, we pick some of the new updates and sort out their relationship.</p>
 <h2>Spring Boot 2.0</h2>
-<p>Spring Boot 2.0 are now offering first-class support for developing reactive applications, via auto-configuration and starter-POMs[1]. The configuration of Spring Boot is as simple as always, only after a few configuration we could finish the setup of a new application.</p>
+<p>Spring Boot 2.0 are now offering first-class support for developing reactive applications, via auto-configuration and starter-POMs[1]. The configuration of Spring Boot is as simple as always, we could finish the setup of a new application only after just a few configurations.</p>
 <p>The main updates related to reactive are：</p>
 <ul>
-<li>基于 Spring Framework 5（包括新模块：WebFlux）构建</li>
-<li>集成 Netty 作为默认的 web 服务器，支持 reactive 应用</li>
-<li>WebFlux 默认运行在 Netty 上</li>
+<li>built based on Spring Framework 5, which includes the new module WebFlux</li>
+<li>Netty is embedded as the default web server, supports reactive applications</li>
+<li>WebFlux runs on Netty by default</li>
 </ul>
 <h2>Spring Framework 5</h2>
 <p>New spring-webflux module, an alternative to spring-webmvc built on a reactive foundation, intended for use in an event-loop execution model[2]. 最重要的更新是新增了 WebFlux 模块，支持基于事件循环的执行模型。</p>
