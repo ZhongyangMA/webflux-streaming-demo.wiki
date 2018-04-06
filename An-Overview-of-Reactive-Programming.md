@@ -1,11 +1,11 @@
 <h1 align = "center"><b>An Overview of Reactive Programming</b></h1>
 <h4 align = "center"><b>by Zhongyang Ma</b></h4>
 <br>
-<h1>新版本工具之间关系的梳理</h1>
-<p>Reactive Programming 在过去早已有之，并不是什么新鲜事物。但是在最近几年，它似乎有着越来越流行的趋势。近期，Java 技术圈围绕着 Reactive Programming 这一主题，推出了许许多多的新版本工具，让人感到眼花缭乱。本文首先选择其中的几项重点更新内容，梳理一下它们之间的关系。</p>
+<h1>Relationships between new version tools </h1>
+<p>If you are following the Java community, you may notice that the reactive programming is not something new, it's been around for a while. But in these years, it seems to be getting more and more popular. Recently, Java community released many new tools around this theme, which can be confusing sometimes. In this article, we pick some of the new updates and sort out their relationship.</p>
 <h2>Spring Boot 2.0</h2>
-<p>Spring Boot 2.0 are now offering first-class support for developing reactive applications, via auto-configuration and starter-POMs[1]. 一如既往体现着 Spring Boot 配置简便的特点，只需几处简单配置就可以开发 reactive 应用了。</p>
-<p>围绕 reactive 主题，主要的更新点有：</p>
+<p>Spring Boot 2.0 are now offering first-class support for developing reactive applications, via auto-configuration and starter-POMs[1]. The configuration of Spring Boot is as simple as always, only after a few configuration we could finish the setup of a new application.</p>
+<p>The main updates related to reactive are：</p>
 <ul>
 <li>基于 Spring Framework 5（包括新模块：WebFlux）构建</li>
 <li>集成 Netty 作为默认的 web 服务器，支持 reactive 应用</li>
