@@ -15,13 +15,13 @@
 <p>New spring-webflux module, an alternative to spring-webmvc built on a reactive foundation, intended for use in an event-loop execution model[2]. The most important update is the introducing of WebFlux, executing in an event-loop model.</p>
 <p>The main updates are:</p>
 <ul>
-<li>dependency: baseline Java 8, 支持 Java 9</li>
-<li>提供许多支持 reactive 的基础设施</li>
-<li>提供面向 Netty 等运行时环境的适配器</li>
-<li>新增 WebFlux 模块（集成的是Reactor 3.x）</li>
+<li>dependency: baseline Java 8, compatible with Java 9</li>
+<li>infrastructures supporting reactive</li>
+<li>adapters for runtime such as Netty</li>
+<li>new module WebFlux (Reactor 3.x is embedded)</li>
 </ul>
 <h2>Java 9 Reactive Stream</h2>
-<p>在 Java 8 时代，Reactive Stream API 就已经存在，只不过那时它是单独的一个jar包，可用maven引入：</p>
+<p>In the age of Java 8, the Reactive Stream API has already existed. It is available as a separate jar:</p>
 
 ```xml
 <dependency>
@@ -30,10 +30,10 @@
 </dependency>
 ```
 
-<p>而在 Java 9 时代，Reactive Stream 被正式集成到了 Java 的 API 中。In Java 9, Reactive Streams is officially part of the Java API[3].</p>
-<p>主要的更新点有：</p>
+<p>In Java 9, Reactive Streams is officially part of the Java API[3].</p>
+<p>The main updates is:</p>
 <ul>
-<li>提供 Reactive Stream API（java.util.concurrent.Flow）[4]</li>
+<li>Reactive Stream API（java.util.concurrent.Flow）[4]</li>
 </ul>
 <p>Java 9 的 Reactive Stream API 只是一套接口，约定了 Reactive 编程的一套规范，并没有具体的实现。而实现了这个接口的产品有：RxJava、Reactor、akka 等，而 Spring WebFlux 中集成的是 Reactor 3.x。</p>
 <p>所以目前 Spring Framework 5.x 提供了两大开发栈：</p>
