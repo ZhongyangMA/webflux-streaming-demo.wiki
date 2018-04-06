@@ -12,10 +12,10 @@
 <li>WebFlux runs on Netty by default</li>
 </ul>
 <h2>Spring Framework 5</h2>
-<p>New spring-webflux module, an alternative to spring-webmvc built on a reactive foundation, intended for use in an event-loop execution model[2]. 最重要的更新是新增了 WebFlux 模块，支持基于事件循环的执行模型。</p>
-<p>主要的更新点有：</p>
+<p>New spring-webflux module, an alternative to spring-webmvc built on a reactive foundation, intended for use in an event-loop execution model[2]. The most important update is the introducing of WebFlux, executing in an event-loop model.</p>
+<p>The main updates are:</p>
 <ul>
-<li>依赖：最低 Java 8，支持 Java 9</li>
+<li>dependency: baseline Java 8, 支持 Java 9</li>
 <li>提供许多支持 reactive 的基础设施</li>
 <li>提供面向 Netty 等运行时环境的适配器</li>
 <li>新增 WebFlux 模块（集成的是Reactor 3.x）</li>
