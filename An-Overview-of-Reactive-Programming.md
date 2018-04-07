@@ -64,11 +64,13 @@ The first 4 are synchronous, only the last one is asynchronous IO.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io1.jpg" />
 <p>As shown in the figure, the IO process takes two steps: (1) kernel data preparation (2) copying the data from kernel space to user space. Once the user thread invokes the IO method, the user thread will be blocked and has to wait until the data is returned. This is the blocking IO model.</p>
 
-<h3>非阻塞 IO (Non-blocking IO)</h3>
+<h3>Non-blocking IO</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io2.jpg" />
-<p>非阻塞 IO 模型下，在用户线程发起 IO 调用后，在内核数据还未准备好时， IO 函数可立即返回。用户线程通过多次调用 IO 函数来检查内核数据是否准备好（轮询），当检查到数据准备好后，执行第二阶段，将数据从内核空间拷贝到用户空间，这一阶段用户线程是阻塞的。</p>
+<p>
+In the non-blocking IO model, after the IO function is invoked and before the kernel data is ready, the IO function could return immediately. The user thread calls the IO function many times (polling), once it finds the data is ready, it will take the second step: copying data from kernel space to user space, and in this step the user thread is blocked.
+</p>
 
-<h3>多路复用 IO (IO multiplexing)</h3>
+<h3>IO multiplexing</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io3.jpg" />
 <p>用户线程通过 select、poll、epoll 等函数 阻塞式地监听多路 IO 事件，直到有一个或多个 IO 操作处于就绪状态（有数据可读或可写）时返回，开始执行 I/O 操作。多路复用模型的特点是可以通过一个线程处理多路 IO 请求。</p>
 
