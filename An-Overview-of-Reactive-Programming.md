@@ -40,7 +40,7 @@ The Reactive Stream API is a set of interfaces, which is only a specification an
 </p>
 <p>Therefore currently Spring Framework 5.x provides two development stacks:</p>
 <ol>
-<li>Spring WebFlux：based on Reactive Stream API，runs on servlet 3.1+ container（Tomcat 8）or Netty, these web server support the NIO or Reactor model</li>
+<li>Spring WebFlux：based on Reactive Stream API，runs on servlet 3.1+ container（Tomcat 8）or Netty, these web servers support the NIO or Reactor model</li>
 <li>Spring MVC：based on traditional Servlet API，runs on traditional Servlet, one-request-per-thread, blocking IO</li>
 </ol>
 <p>The picture below is a comparison of the two stacks:</p>
@@ -50,17 +50,17 @@ The Reactive Stream API is a set of interfaces, which is only a specification an
 <p>Please note that the JDBC still don't support the Reactive asynchronous invocation. If we invoke functions which get data from MySQL, the thread will be blocked util the data returns.</p>
 
 <h1>What is Reactive Programming</h1>
-<p>想要搞清楚 Reactive 这种编程范式到底是什么，我们得先回顾 IO 的历史，需要了解一下过去发生了什么，基于什么原因产生了这种编程范式。我们首先从几个基本的 IO 模型说起。</p>
-<h2>Linux 五种 IO 模型</h2>
+<p>In order to figure out what the Reactive Programming is, we need to have a look at the history of IO and understand what happened in the past. We will start from the concept of classical IO model.</p>
+<h2>Five IO model in Linux</h2>
 <p>
-(1) 阻塞 IO (Blocking IO)<br>
-(2) 非阻塞 IO (Non-blocking IO)<br>
-(3) 多路复用 IO (IO multiplexing)<br>
-(4) 信号驱动 IO (signal driven I/O (SIGIO))<br>
-(5) 异步 IO (asynchronous I/O)<br>
-前四种都是同步的，只有最后一种才是异步 IO。</p>
+(1) Blocking IO<br>
+(2) Non-blocking IO<br>
+(3) IO multiplexing<br>
+(4) Signal driven I/O<br>
+(5) Asynchronous I/O<br>
+The first 4 are synchronous, only the last one is asynchronous IO.</p>
 
-<h3>阻塞 IO (Blocking IO)</h3>
+<h3>Blocking IO</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io1.jpg" />
 <p>如图所示，IO 过程分为 (1)内核数据准备 和 (2)数据从内核空间拷贝到用户空间 这两个阶段。在用户线程发起 IO 调用后，用户线程在这两个阶段全程等待，直到有结果返回。这种 IO 就是阻塞 IO 模型。</p>
 
