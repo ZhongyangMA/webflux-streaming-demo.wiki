@@ -47,7 +47,7 @@ The Reactive Stream API is a set of interfaces, which is only a specification an
 <div align="center">
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/two-stacks.png" height="90%" width="90%" />
 </div>
-<p>Please note that the JDBC still don't support the Reactive asynchronous invocation. If we invoke functions which get data from MySQL, the thread will be blocked util the data returns.</p>
+<p>Please note that the JDBC still don't support the Reactive asynchronous invocation. If we invoke functions which get data from MySQL, the thread will be blocked until the data returns.</p>
 
 <h1>What is Reactive Programming</h1>
 <p>In order to figure out what the Reactive Programming is, we need to have a look at the history of IO and understand what happened in the past. We will start from the concept of classical IO model.</p>
@@ -62,7 +62,7 @@ The first 4 are synchronous, only the last one is asynchronous IO.</p>
 
 <h3>Blocking IO</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io1.jpg" />
-<p>如图所示，IO 过程分为 (1)内核数据准备 和 (2)数据从内核空间拷贝到用户空间 这两个阶段。在用户线程发起 IO 调用后，用户线程在这两个阶段全程等待，直到有结果返回。这种 IO 就是阻塞 IO 模型。</p>
+<p>As shown in the figure, the IO process takes two steps: (1) kernel data preparation (2) copying the data from kernel space to user space. Once the user thread invokes the IO method, the user thread will be blocked and has to wait until the data is returned. This is the blocking IO model.</p>
 
 <h3>非阻塞 IO (Non-blocking IO)</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io2.jpg" />
