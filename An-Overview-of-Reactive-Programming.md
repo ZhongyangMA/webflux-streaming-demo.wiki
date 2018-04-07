@@ -35,19 +35,21 @@
 <ul>
 <li>Reactive Stream API（java.util.concurrent.Flow）[4]</li>
 </ul>
-<p>Java 9 的 Reactive Stream API 只是一套接口，约定了 Reactive 编程的一套规范，并没有具体的实现。而实现了这个接口的产品有：RxJava、Reactor、akka 等，而 Spring WebFlux 中集成的是 Reactor 3.x。</p>
-<p>所以目前 Spring Framework 5.x 提供了两大开发栈：</p>
+<p>
+The Reactive Stream API is a set of interfaces, which is only a specification and has no implementations. There are several popular products that have implemented Reactive Stream API, such as RxJava, Reactor, akka, etc. And the Reactor 3.x is the framework which is embedded in Spring WebFlux.
+</p>
+<p>Therefore currently Spring Framework 5.x provides two development stacks:</p>
 <ol>
-<li>Spring WebFlux：基于 Reactive Stream API，需要运行在 servlet 3.1+ 容器（Tomcat 8）或 Netty 上，这些容器支持 NIO、Reactor 模式</li>
-<li>Spring MVC：基于传统的 Servlet API，运行在传统的 Servlet 容器上，one-request-per-thread，同步阻塞 IO</li>
+<li>Spring WebFlux：based on Reactive Stream API，runs on servlet 3.1+ container（Tomcat 8）or Netty, these web server support the NIO or Reactor model</li>
+<li>Spring MVC：based on traditional Servlet API，runs on traditional Servlet, one-request-per-thread, blocking IO</li>
 </ol>
-<p>下图为两大开发栈的对比：</p>
+<p>The picture below is a comparison of the two stacks:</p>
 <div align="center">
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/two-stacks.png" height="90%" width="90%" />
 </div>
-<p>注意：目前 JDBC 仍然不支持 Reactive 异步调用模式，如果在代码里调用 MySQL 数据库，线程仍会阻塞等待数据返回。</p>
+<p>Please note that the JDBC still don't support the Reactive asynchronous invocation. If we invoke functions which get data from MySQL, the thread will be blocked util the data returns.</p>
 
-<h1>什么是 Reactive Programming</h1>
+<h1>What is Reactive Programming</h1>
 <p>想要搞清楚 Reactive 这种编程范式到底是什么，我们得先回顾 IO 的历史，需要了解一下过去发生了什么，基于什么原因产生了这种编程范式。我们首先从几个基本的 IO 模型说起。</p>
 <h2>Linux 五种 IO 模型</h2>
 <p>
