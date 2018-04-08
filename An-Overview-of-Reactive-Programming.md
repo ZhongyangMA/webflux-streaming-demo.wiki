@@ -104,19 +104,19 @@ Except the signal driven IO model, other four IO models are all supported in Jav
 <p>The multi-thread (or thread pool) pattern are suitable in the scenario that most of the connections are short connections. If most of the connections are long connections, and simultaneously there're only a few connections have IO operations, serving every connection with one thread will be quite wasteful[8][9]. Therefore the IO model with higher performance appears, the Java NIO model. It was designed on the basis of the Reactor pattern, which is also the most important concept in Reactive Programming.</p>
 
 <h2>Java NIO Model</h2>
-<p>先来了解一下 Java NIO 中的几个重要概念：Channel（通道）、Buffer（缓冲区）、Selector（选择器）。</p>
-<h3>Channel（通道）</h3>
+<p>Let's walk through some concepts in Java NIO first: Channel, Buffer and Selector.</p>
+<h3>Channel</h3>
 <p>
-Channel 和传统 IO 中的 Stream 流 很相似。只不过 Stream 是单向的，要么是 InputStream 只能进行读，要么是 OutputStream 只能进行写。而 Channel 是双向的。</p>
-<p>以下是常用的几种通道：</p>
+Channel is similar to Stream in traditional IO model. But Streams are unidirectional, you use InputStream to read or use OutputStream to write. Channels can be bidirectional, you can read and write through one Channel.</p>
+<p>Some commonly used Channels are listed below:</p>
 <ul>
-<li>FileChannel - 可以向文件读写数据</li>
-<li>SocketChanel - 以 TCP 来向网络连接的两端读写数据</li>
-<li>ServerSocketChanel - 能够监听客户端发起的 TCP 连接，并为每个 TCP 连接创建一个新的 SocketChannel</li>
-<li>DatagramChannel - 以 UDP 协议来向网络连接的两端读写数据</li>
+<li>FileChannel - read and write through file</li>
+<li>SocketChannel - read and write through TCP socket</li>
+<li>ServerSocketChannel - Listen the TCP connection from clients, create new SocketChannel for each TCP connection</li>
+<li>DatagramChannel - read and write through UDP protocol</li>
 </ul>
 
-<h3>Buffer（缓冲区）</h3>
+<h3>Buffer</h3>
 <p>Buffer，故名思意，缓冲区，实际上是一个容器，是一个连续数组。Channel 提供从文件、网络读取数据的渠道，但是读取或写入的数据都必须经由 Buffer。</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/buffer.jpg" />
 <p>上图描述了客户端向服务端发送数据，然后服务端接收数据的全部过程。客户端发送数据时，必须先将数据存入 Buffer 中，然后将 Buffer 中的内容写入通道。服务端这边接收数据必须通过 Channel 将数据读入到 Buffer 中，然后再从 Buffer 中取出数据来处理。</p>
