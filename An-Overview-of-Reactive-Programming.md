@@ -129,21 +129,21 @@ Channel is similar to Stream in traditional IO model. But Streams are unidirecti
 <p>The code below shows how to create a Selector and the events that can be set[11]:</p>
 
 ```java
-Selector selector = Selector.open();  // 创建 Selector
-SelectionKey key = channel.register(selector, Selectionkey.OP_READ);   // 将通道注册到 Selector 上
-register 的第二个参数指明监听哪些事件，可选的值有：
-Connect - 连接就绪
-Accept - 接收就绪
-Read - 读就绪
-Write - 写就绪
-与之对应的检测 Channel 中什么事件或操作已经就绪的函数为：
-selectionKey.isConnectable();  // 是否连接就绪
-selectionKey.isAcceptable();    // 是否接收就绪
-selectionKey.isReadable();      // 是否读就绪
-selectionKey.isWritable();        // 是否写就绪
+Selector selector = Selector.open();  // create Selector
+SelectionKey key = channel.register(selector, Selectionkey.OP_READ);   // register the channel to Selector
+The second parameter in register() specifies the interested events, which are:
+Connect - ready to connect
+Accept - ready to accept
+Read - ready to read
+Write - ready to write
+The corresponding status checking methods are:
+selectionKey.isConnectable();
+selectionKey.isAcceptable();
+selectionKey.isReadable();
+selectionKey.isWritable();
 ```
 
-<h2>Java NIO 代码示例</h2>
+<h2>Java NIO Example Code</h2>
 <p>下面结合示例代码，进一步理解 Java NIO 中的各项概念[12][13]。</p>
 
 ```java
