@@ -72,19 +72,25 @@ In the non-blocking IO model, after the IO function is invoked and before the ke
 
 <h3>IO multiplexing</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io3.jpg" />
-<p>用户线程通过 select、poll、epoll 等函数 阻塞式地监听多路 IO 事件，直到有一个或多个 IO 操作处于就绪状态（有数据可读或可写）时返回，开始执行 I/O 操作。多路复用模型的特点是可以通过一个线程处理多路 IO 请求。</p>
+<p>
+The user thread invokes methods like select, poll or epoll, to monitor multiple IO requests, it will be blocked until at least one IO request is ready (ready to read or write). The IO multiplexing model could process multiple IO requests by just one thread.
+</p>
 
-<h3>信号驱动 IO (signal driven I/O (SIGIO))</h3>
+<h3>Signal driven I/O</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io4.jpg" />
-<p>用户线程发起 IO 操作后，可立即返回不阻塞。等到内核数据准备完成后，通过信号函数通知用户线程，执行第二阶段数据拷贝操作。</p>
+<p>
+Once the user thread invokes the IO function, it will return immediately even though the data is not ready. When the kernel data is ready, a signal function will be sent, to notify the user thread to carry on the second step, copying data from the kernel space to the user space.
+</p>
 
-<h3>异步 IO (asynchronous I/O)</h3>
+<h3>Asynchronous I/O</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io5.jpg" />
-<p>异步 IO 的特点是用户线程发起 IO 请求后立即返回，在 IO 操作的两个阶段全程都不阻塞，不需要用户线程参与，直到最后数据拷贝完成后，内核发送信号通知用户线程处理完毕。</p>
+<p>
+In the asynchronous I/O model, the user thread will not be blocked in both of the two steps in IO operation. When the copying of data is finished in the second step, a signal function will be sent, to notify the user thread that the IO operation is complete.
+</p>
 
-<h2>五种 IO 模型的比较</h2>
+<h2>Comparison between the five IO models</h2>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io6.jpg" />
-<p>五种 IO 模型的比较如图所示[5]。</p>
+<p>The comparison between the five IO models is shown in this figure.[5]</p>
 
 <h2>Java 中的四种 IO 模型</h2>
 <p>
