@@ -144,10 +144,10 @@ selectionKey.isWritable();
 ```
 
 <h2>Java NIO Example Code</h2>
-<p>下面结合示例代码，进一步理解 Java NIO 中的各项概念[12][13]。</p>
+<p>Now let's get a further understanding about these concepts in Java NIO with some example codes[12][13].</p>
 
 ```java
-// 创建一个选择器
+// create Selector
 Selector selector = Selector.open();
 // 创建 ServerSocketChannel 并把它绑定到指定端口上
 ServerSocketChannel server = ServerSocketChannel.open();
