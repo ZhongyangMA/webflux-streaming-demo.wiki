@@ -92,13 +92,13 @@ In the asynchronous I/O model, the user thread will not be blocked in both of th
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/io6.jpg" />
 <p>The comparison between the five IO models is shown in this figure.[5]</p>
 
-<h2>Java 中的四种 IO 模型</h2>
+<h2>Four IO models in Java</h2>
 <p>
-Unix 中的五种 IO 模型，除信号驱动模型外，Java 对其它四种 IO 模型都有支持[6][7]。<br>
-(1). 其中 Java 最早提供的 blocking IO 即是阻塞 IO<br>
-(2). 而 NIO 即是非阻塞 IO<br>
-(3). 同时 NIO 中的 Reactor 模式即是 IO 多路复用模型的实现<br>
-(4). 通过 AIO 实现的 Proactor 模式即是异步 IO 模型的实现
+Except the signal driven IO model, other four IO models are all supported in Java.[6][7]<br>
+(1). the earliest traditional IO in Java is the blocking IO<br>
+(2). the Java NIO is the non-blocking IO<br>
+(3). the Reactor pattern in Java NIO is an implementation of IO multiplexing<br>
+(4). the Proactor pattern in Java AIO is an implementation of asynchronous IO
 </p>
 <p>Java 中传统的 IO 都是阻塞 IO，比如通过 socket 来读数据，调用 read 方法之后，如果数据没有就绪，当前线程就会一直阻塞在 read 方法调用那里，直到有数据才返回。因此在传统的网络服务设计模式中，比较经典的模式是多线程或线程池。当一条线程正在处理一个 client 的请求时，它是阻塞的状态，这时如果又来了一个 client 的请求，只好再启动一个新的线程去服务它，一个线程的阻塞不会影响其他线程工作。这种服务方式虽然看起来简便，但服务器为每个 client 都启动一个线程，资源消耗非常大。线程池的方式使得线程可以重复使用，在一定程度上减少了创建和销毁线程的系统开销。</p>
 <p>多线程（或线程池）模式适用于大部分的连接为短连接的情景。如果大部分的连接都为长连接，而同一时刻只有少数的连接中存在 IO 操作，那么为每一个连接安排一个线程的服务方式是非常浪费的[8][9]。因此便出现了如下的高性能 IO 模型——采用 Reactor 模式的 Java NIO 模型，这也是 Reactive Programming 中最为重要的概念。</p>
