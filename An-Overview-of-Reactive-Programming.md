@@ -152,7 +152,7 @@ Selector selector = Selector.open();
 // create ServerSocketChannel and bind it to the port you want
 ServerSocketChannel server = ServerSocketChannel.open();
 server.bind(new InetSocketAddress("127.0.0.1", 1234));
-// set ServerSocketChannel to non-blocking
+// set ServerSocketChannel as non-blocking
 server.configureBlocking(false);
 // register the server channel to the selector and set the OP_ACCEPT as the interested event
 server.register(selector, SelectionKey.OP_ACCEPT);
@@ -170,15 +170,17 @@ while (true) {
 	    SocketChannel channel = ((ServerSocketChannel) key.channel()).accept();
 	    // set the channel to non-blocking as well
 	    channel.configureBlocking(false);
-	    // register the client channel to selector and set the OP_READ as the interested event
-	    channel.register(key.selector(), SelectionKey.OP_READ, ByteBuffer.allocate(1024));
+            // could send messages to client here  
+            channel.write(ByteBuffer.wrap(new String("Sent a message to client!").getBytes()));  
+            // register the client channel to selector and set the OP_READ as the interested event
+            channel.register(this.selector, SelectionKey.OP_READ);  
 	}
 	// if the channel has data to be read
 	if (key.isReadable()) {
 	    SocketChannel channel = (SocketChannel) key.channel();
-	    ByteBuffer buffer = (ByteBuffer) key.attachment();
-	    channel.read(buffer);
-	    key.interestOps(SelectionKey.OP_READ | SelectionKey.OP_WRITE);
+	    // create buffer for reading
+            ByteBuffer buffer = ByteBuffer.allocate(10);  
+            channel.read(buffer);
 	}
 	// since the select() only increases the SelectionKey Set, we need to remove the key manually here
 	keys.remove(key);
