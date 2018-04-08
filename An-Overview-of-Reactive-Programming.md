@@ -123,11 +123,10 @@ Channel is similar to Stream in traditional IO model. But Streams are unidirecti
 
 <h3>Selector</h3>
 <p>Selector is the core class in Java NIO, it monitors and processes interested IO events that happened in multiple registered Channels. Through this mechanism, we could maintain multiple connections by just one thread. Only when the IO events actually happen among these connections, the IO process logic are truly invoked. There's no need to start a new thread each time when a new connection comes in, therefore it would significantly reduce the system load.
-</p><p>
-与 Selector 有关的一个关键类是 SelectionKey，一个 SelectionKey 表示一个到达的事件，这2个类构成了服务端处理业务的关键逻辑[10]。</p>
-<p>下图表示单线程运行的 Selector 同时管理多个通道 （连接）。</p>
+</p><p>In company with Selector, the SelectionKey is another important class, which represents an arrived event. These two classes constitute the key logic of the NIO server[10].</p>
+<p>The figure below shows the monitoring of multiple channels (or connections) by a Selector running on a single thread.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/selector.jpg" />
-<p>Selector 的创建和可以设置监听的事件如下[11]：</p>
+<p>The code below shows how to create a Selector and the events that can be set[11]:</p>
 
 ```java
 Selector selector = Selector.open();  // 创建 Selector
