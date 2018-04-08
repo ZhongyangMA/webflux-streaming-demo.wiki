@@ -117,9 +117,11 @@ Channel is similar to Stream in traditional IO model. But Streams are unidirecti
 </ul>
 
 <h3>Buffer</h3>
-<p>Buffer，故名思意，缓冲区，实际上是一个容器，是一个连续数组。Channel 提供从文件、网络读取数据的渠道，但是读取或写入的数据都必须经由 Buffer。</p>
+<p>Buffer can be considered as a data container, which could be implemented by an array. No matter reading from a channel or writing from a channel, data must be put in buffer.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/buffer.jpg" />
-<p>上图描述了客户端向服务端发送数据，然后服务端接收数据的全部过程。客户端发送数据时，必须先将数据存入 Buffer 中，然后将 Buffer 中的内容写入通道。服务端这边接收数据必须通过 Channel 将数据读入到 Buffer 中，然后再从 Buffer 中取出数据来处理。</p>
+<p>This figure shows how the data is passed from the client-side to the server-side.
+
+客户端发送数据时，必须先将数据存入 Buffer 中，然后将 Buffer 中的内容写入通道。服务端这边接收数据必须通过 Channel 将数据读入到 Buffer 中，然后再从 Buffer 中取出数据来处理。</p>
 
 <h3>Selector（选择器）</h3>
 <p>Selector 类是 NIO 的核心类，Selector 能够检测多个注册的通道 Channel 上是否有事件发生，如果有，便获取事件然后针对每个事件进行相应的处理。这样一来，只用一个单线程就可以管理多个通道，也就是管理多个连接。这样使得只有在连接真正有读写事件发生时，才会调用函数来进行读写。这种方式不必为每个连接都创建一个线程，不用去维护多个线程，大大地减少了系统开销。</p><p>
