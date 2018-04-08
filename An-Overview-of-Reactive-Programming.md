@@ -144,53 +144,49 @@ selectionKey.isWritable();
 ```
 
 <h2>Java NIO Example Code</h2>
-<p>Now let's get a further understanding about these concepts in Java NIO with some example codes[12][13].</p>
+<p>Now let's get a further understanding about these concepts with some example codes[12][13].</p>
 
 ```java
 // create Selector
 Selector selector = Selector.open();
-// 创建 ServerSocketChannel 并把它绑定到指定端口上
+// create ServerSocketChannel and bind it to the port you want
 ServerSocketChannel server = ServerSocketChannel.open();
 server.bind(new InetSocketAddress("127.0.0.1", 1234));
-// 设置 ServerSocketChannel 为非阻塞模式 这个非常重要
+// set ServerSocketChannel to non-blocking
 server.configureBlocking(false);
-// 在选择器里面注册关注这个服务器通道的accept事件
-// ServerSocketChannel只有OP_ACCEPT可用，OP_CONNECT,OP_READ,OP_WRITE用于SocketChannel
+// register the server channel to the selector and set the OP_ACCEPT as the interested event
 server.register(selector, SelectionKey.OP_ACCEPT);
 while (true) {
-    // selector 被 select() 阻塞
-    // select() 操作会把发生关注事件的Key加入到selectionKeys中(只管加不管减)
+    // selector is blocked by select()
+    // select() will put the registered events into SelectionKeys (and will not remove items automatically)
     if (selector.select() == 0) {
         continue;
     }
-    // 获取发生了关注事件的Key集合，每个SelectionKey对应了注册的一个通道
+    // get the SelectionKey Set, each Selectionkey corresponds to a registered Channel
     Set<SelectionKey> keys = selector.selectedKeys();
     for (SelectionKey key : keys) {
         if (key.isAcceptable()) {
-	    // 得到与客户端的套接字通道
+	    // get the SocketChannel connected to the client
 	    SocketChannel channel = ((ServerSocketChannel) key.channel()).accept();
-	    // 同样设置为非阻塞模式
+	    // set the channel to non-blocking as well
 	    channel.configureBlocking(false);
-	    // 同样将于客户端的通道在selector上注册，OP_READ对应可读事件(对方有写入数据),可以通过key获取关联的选择器
+	    // register the client channel to selector and set the OP_READ as the interested event
 	    channel.register(key.selector(), SelectionKey.OP_READ, ByteBuffer.allocate(1024));
 	}
-	// OP_READ 有数据可读
+	// if the channel has data to be read
 	if (key.isReadable()) {
 	    SocketChannel channel = (SocketChannel) key.channel();
-	    // 得到附件，就是上面SocketChannel进行register的时候的第三个参数,可为随意Object
 	    ByteBuffer buffer = (ByteBuffer) key.attachment();
-	    // 读数据 这里就简单写一下，实际上应该还是循环读取到读不出来为止的
 	    channel.read(buffer);
-	    // 改变自身关注事件，可以用位或操作|组合时间
 	    key.interestOps(SelectionKey.OP_READ | SelectionKey.OP_WRITE);
 	}
-	// 由于select操作只管对selectedKeys进行添加，所以key处理后我们需要从里面把key去掉
+	// since the select() only increases the SelectionKey Set, we need to remove the key manually here
 	keys.remove(key);
     }
 }
 ```
 
-<h2>Reactor 模式</h2>
+<h2>Reactor Pattern</h2>
 <p>上面的代码展示的其实就是最简易的 Reactor 模式。下面我们看看 Doug Lea 大爷对 Reactor 模式的抽象、概括和总结。他把 Reactor 模式分为三种类型，分别是：Basic version, Multi-threaded version 和 Multi-reactors version[14][15]。</p>
 
 <h3>Basic version (Single threaded)</h3>
