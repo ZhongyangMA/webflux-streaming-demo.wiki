@@ -119,7 +119,7 @@ Channel is similar to Stream in traditional IO model. But Streams are unidirecti
 <h3>Buffer</h3>
 <p>Buffer can be considered as a data container, which could be implemented by an array. Either reading from a channel or writing to a channel, data must be put into the buffer first.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/buffer.jpg" />
-<p>This figure shows how the data is passed from the client-side to the server-side.</p>
+<p>This figure shows how the data is passed from the client-side to the server-side in Java NIO.</p>
 
 <h3>Selector</h3>
 <p>Selector 类是 NIO 的核心类，Selector 能够检测多个注册的通道 Channel 上是否有事件发生，如果有，便获取事件然后针对每个事件进行相应的处理。这样一来，只用一个单线程就可以管理多个通道，也就是管理多个连接。这样使得只有在连接真正有读写事件发生时，才会调用函数来进行读写。这种方式不必为每个连接都创建一个线程，不用去维护多个线程，大大地减少了系统开销。</p><p>
