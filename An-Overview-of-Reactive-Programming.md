@@ -100,10 +100,10 @@ Except the signal driven IO model, other four IO models are all supported in Jav
 (3). the Reactor pattern in Java NIO is an implementation of IO multiplexing<br>
 (4). the Proactor pattern in Java AIO is an implementation of asynchronous IO
 </p>
-<p>Java 中传统的 IO 都是阻塞 IO，比如通过 socket 来读数据，调用 read 方法之后，如果数据没有就绪，当前线程就会一直阻塞在 read 方法调用那里，直到有数据才返回。因此在传统的网络服务设计模式中，比较经典的模式是多线程或线程池。当一条线程正在处理一个 client 的请求时，它是阻塞的状态，这时如果又来了一个 client 的请求，只好再启动一个新的线程去服务它，一个线程的阻塞不会影响其他线程工作。这种服务方式虽然看起来简便，但服务器为每个 client 都启动一个线程，资源消耗非常大。线程池的方式使得线程可以重复使用，在一定程度上减少了创建和销毁线程的系统开销。</p>
-<p>多线程（或线程池）模式适用于大部分的连接为短连接的情景。如果大部分的连接都为长连接，而同一时刻只有少数的连接中存在 IO 操作，那么为每一个连接安排一个线程的服务方式是非常浪费的[8][9]。因此便出现了如下的高性能 IO 模型——采用 Reactor 模式的 Java NIO 模型，这也是 Reactive Programming 中最为重要的概念。</p>
+<p>The traditional IO in Java is blocking IO, for example, if you want to read data from a socket and invoke read() method, the thread will get stuck at read() method until the data is returned. Therefore in the traditional web service design, the multi-thread (or thread pool) pattern are widely adopted. A thread is blocked when it serves one request, if another request comes at this moment, we have to start a new thread to serve it. The blockage in one thread shouldn't affect the works in other threads. This kind of server design seems straightforward, but it starts thread for every request, which will be resource-consuming, even though the thread pool pattern makes the thread reusable.</p>
+<p>The multi-thread (or thread pool) pattern are suitable in the scenario that most of the connections are short connections. If most of the connections are long connections, and at any moment there're only a few connections have IO operations, serving every connection with one thread will be quite wasteful[8][9]. Therefore the IO model with higher performance appears, the Java NIO model. It was designed on the basis of the Reactor pattern, which is also the most important concept in Reactive Programming.</p>
 
-<h2>Java NIO 模型</h2>
+<h2>Java NIO Model</h2>
 <p>先来了解一下 Java NIO 中的几个重要概念：Channel（通道）、Buffer（缓冲区）、Selector（选择器）。</p>
 <h3>Channel（通道）</h3>
 <p>
