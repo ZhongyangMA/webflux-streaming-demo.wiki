@@ -245,35 +245,35 @@ Reactive Streams, on the other hand, is a specification. For Java programmers, R
 <p>John Thompson envisions the difference between the two approaches as the difference between a super highway and lots of city streets with lights: "With a single thread event loop, your process is cruising quickly along on a super highway. In a Multi-threaded server, your process is stuck on city streets in stop and go traffic."</p>
 
 <h3>Introduction of Reactive Stream API</h3>
-<p>让我们来简要看一下 Reactive Stream API。它只提供了四个接口。</p>
+<p>Let's take a look at Reactive Stream API briefly. It provides only four interfaces.</p>
 
 ```java
-Publisher：是元素（消息）序列的提供者，根据它的订阅者的需求，来发布这些元素（消息）。
+Publisher：is a provider of a potentially unbounded number of sequenced elements, publishing them according to the demand received from its Subscribers.
 public interface Publisher<T> {
     public void subscribe(Subscriber<? super T> s);
 }
-Subscriber：当通过 Publisher.subscribe(Subscriber) 注册后，它将通过 Subscriber.onSubscribe(Subscription) 来接收消息。
+Subscriber：will receive calls to Subscriber.onSubscribe(Subscription) once after passing an instance of Subscriber to Publisher.subscribe(Subscriber).
 public interface Subscriber<T> {
     public void onSubscribe(Subscription s);
     public void onNext(T t);
     public void onError(Throwable t);
     public void onComplete();
 }
-Subscription：代表了消息从 Publisher 到 Subscriber 的一个一对一的生命周期。
+Subscription：represents a one-to-one lifecycle of a Subscriber subscribing to a Publisher.
 public interface Subscription {
     public void request(long n);
     public void cancel();
 }
-Processor：继承了 Publisher 和 Subscriber，用于转换发布者到订阅者之间管道中的元素。Processor<T,R> 订阅类型为 T 的数据元素，接收并转换为类型为 R 的数据，然后发布变换后的数据。
+Processor：represents a processing stage — which is both a Subscriber and a Publisher and obeys the contracts of both, usually used for transforming message types between publisher and subscriber.
 public interface Processor<T, R> extends Subscriber<T>, Publisher<R> {
 }
 ```
 
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/processor.png" />
-<p>下图显示了发布者和订阅者之间的典型交互顺序。</p>
+<p>The picture below shows the typical interaction sequence between publisher and subscriber.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/publisher-subscriber.png" />
 
-<h1>Spring Boot 2.0 构建 WebFlux 应用</h1>
+<h1>Build WebFlux Application with Spring Boot 2.0</h1>
 <h2>Reactor 框架简介</h2>
 <p>Reactive Streams API 只是一套接口，并没有具体的实现。Reactor 项目是它的具体实现之一，并且也是 Spring Framework 5 中新增模块 WebFlux 默认集成的框架，Spring Framework 5 的响应式编程模型主要依赖 Reactor [18][19]。下面我们来简要介绍一下 Reactor 框架。</p><p>
 Reactor 有两种模型，Flux<T> 和 Mono<T>，提供了非阻塞、支持回压机制的异步流处理能力。当数据生成缓慢时，整个流自然进入推送模式；而当生产高峰来临数据生产速度加快时，整个流又进入了拉取模式。Flux 可以触发 0 到多个事件，用于异步地处理流式的信息；Mono 至多可以触发一个事件，通常用于在异步任务完成时发出通知。Flux 和 Mono 之间可以相互转换。对一个 Flux 序列进行计数操作，得到的结果是一个 Mono<Long>对象，把两个 Mono 序列合并在一起，得到的是一个 Flux 对象[20][21]。</p>
