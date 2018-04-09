@@ -207,11 +207,13 @@ In most cases, the multi-threaded version is enough for the performance requirem
 <p>The figure shows the Multi-reactors version of Reactor pattern.<br>
 In this version, the Reactor has multiple parts. The main-Reactor is responsible for listening connections, creating new channels and dispatching them to the sub-Reactors. The sub-Reactor is responsible for polling the channels and invoking the worker thread pool to execute the IO operations.</p>
 
-<h2>Reactive Programming 的核心概念</h2>
-<p>在前文相关信息的基础上，这一部分我们将进一步抽象、总结一下 Reactive Programming 的一些核心概念[16][17]。</p>
+<h2>The Key Concept of Reactive Programming</h2>
+<p>Based on the information above, in this section, we will have a further discussion about some key concepts of Reactive Programming[16][17].</p>
 
-<h3>Reactive Programming 和 Reactive Streams</h3>
-<p>Reactive programming 是一种编程范式，它已经存在很久了，并不是什么新的东西。就像 面向过程编程、面向对象编程、函数式编程等，它只是另外一种编程范式。</p><p>
+<h3>Reactive Programming vs. Reactive Streams</h3>
+<p>Reactive programming is not something new, it's just a programming paradigm and has existed for a while. 
+
+。就像 面向过程编程、面向对象编程、函数式编程等，它只是另外一种编程范式。</p><p>
 而 Reactive Streams 指的是一套规范，对于 Java 开发者来讲，Reactive Streams 具体来说就是一套 API。Reactive Streams 给我们提供了一套通用的 API，让我们可以使用 Java 进行 Reactive Programming。</p>
 
 <h3>Reactive Programming 的基本要素</h3>
