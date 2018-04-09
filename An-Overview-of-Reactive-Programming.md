@@ -276,8 +276,8 @@ public interface Processor<T, R> extends Subscriber<T>, Publisher<R> {
 <h1>Build WebFlux Application with Spring Boot 2.0</h1>
 <h2>Project Reactor</h2>
 <p>Reactive Streams API is only a set of interfaces and has no implementations. Project Reactor is one of the implementations. And the reactive functionality found in Spring Framework 5 is built upon Reactor 3.x. The reactive framework WebFlux relies on Reactor[18][19].</p>
-<p>Reactor has two important models, Flux<T> and Mono<T>, providing non-blocking asynchronous processing functionality with back-pressure.
-当数据生成缓慢时，整个流自然进入推送模式；而当生产高峰来临数据生产速度加快时，整个流又进入了拉取模式。Flux 可以触发 0 到多个事件，用于异步地处理流式的信息；Mono 至多可以触发一个事件，通常用于在异步任务完成时发出通知。Flux 和 Mono 之间可以相互转换。对一个 Flux 序列进行计数操作，得到的结果是一个 Mono<Long>对象，把两个 Mono 序列合并在一起，得到的是一个 Flux 对象[20][21]。</p>
+<p>Reactor has two important models, Flux<T> and Mono<T>, providing non-blocking asynchronous processing functionality with back-pressure. When the messages are produced slowly, the stream works in the push mode; When the messages are produced quickly, the stream will turns in pull mode. The Flux carries 0 to N events, it used for processing messages in a stream asynchronously. The Mono could trigger at most one event, it usually used as a notifier at the moment when the asynchronous task is finished.
+Flux 和 Mono 之间可以相互转换。对一个 Flux 序列进行计数操作，得到的结果是一个 Mono<Long>对象，把两个 Mono 序列合并在一起，得到的是一个 Flux 对象[20][21]。</p>
 
 <h3>创建 Flux 序列的方式</h3>
 
