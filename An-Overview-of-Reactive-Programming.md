@@ -211,10 +211,9 @@ In this version, the Reactor has multiple parts. The main-Reactor is responsible
 <p>Based on the information above, in this section, we will have a further discussion about some key concepts of Reactive Programming[16][17].</p>
 
 <h3>Reactive Programming vs. Reactive Streams</h3>
-<p>Reactive programming is not something new, it's just a programming paradigm and has existed for a while. 
-
-。就像 面向过程编程、面向对象编程、函数式编程等，它只是另外一种编程范式。</p><p>
-而 Reactive Streams 指的是一套规范，对于 Java 开发者来讲，Reactive Streams 具体来说就是一套 API。Reactive Streams 给我们提供了一套通用的 API，让我们可以使用 Java 进行 Reactive Programming。</p>
+<p>Reactive programming is not something new, it's just a programming paradigm and has existed for a while. Just like object-oriented programming, functional programming and procedural programming, reactive programming is just another programming paradigm.</p><p>
+Reactive Streams, on the other hand, is a specification. For Java programmers, Reactive Streams is an API. Reactive Streams gives us a common API for Reactive Programming in Java[17].
+</p>
 
 <h3>Reactive Programming 的基本要素</h3>
 <p>响应式宣言（Reactive Manifesto）[16] 描述了响应式系统（reactive systems）应该具备的四个关键属性：Responsive（灵敏的）、Resilient（可故障恢复的）、Elastic（可伸缩的）、Message Driven（消息驱动的）。</p>
