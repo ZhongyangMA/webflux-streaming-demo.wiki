@@ -237,14 +237,14 @@ Reactive Streams, on the other hand, is a specification. For Java programmers, R
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/back-pressure.png" />
 <p>Back pressure is a very important concept in Reactive programming. It gives downstream clients a way to say: "I’d some more, please." Throttling is done programmatically rather than blocking threads.</p>
 
-<p><b>Non-blocking</b>：非阻塞对于一个响应式系统的重要性，也许是我们开发者最关心的一点了。John Thompson 用 Node.js Server 来举例，用它来和传统的 Java 多线程服务相对比。</p>
-<p>Node.js Server 有着一个非阻塞的事件循环，访问请求以一种非阻塞的方式被处理，线程不会因为等待别的处理过程而卡住。</p>
+<p><b>Non-blocking</b>：Non-blocking is another important aspect of reactive system. John Thompson takes the Node.js Server as the example and compares it to the traditional Java multi-threaded server.</p>
+<p>In Node.js, there is a non-blocking event loop. Requests are processed in a non-blocking manner. Threads do not get stuck waiting for other processes.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/nodejs-server.png" />
-<p>与之相对的是典型的 Java 多线程服务，并发性依靠多线程来获得。</p>
+<p>Contrast the Node.js model to the typical multi-threaded server used in Java. Concurrency is achieved through the use of multiple threads.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/multithreads-server.png" />
-<p>John Thompson 把这两种方式比喻成了超级高速公路和有着许多红绿灯的城市道路：“With a single thread event loop, your process is cruising quickly along on a super highway. In a Multi-threaded server, your process is stuck on city streets in stop and go traffic.”</p>
+<p>John Thompson envisions the difference between the two approaches as the difference between a super highway and lots of city streets with lights: "With a single thread event loop, your process is cruising quickly along on a super highway. In a Multi-threaded server, your process is stuck on city streets in stop and go traffic."</p>
 
-<h3>Reactive Stream API 介绍</h3>
+<h3>Introduction of Reactive Stream API</h3>
 <p>让我们来简要看一下 Reactive Stream API。它只提供了四个接口。</p>
 
 ```java
