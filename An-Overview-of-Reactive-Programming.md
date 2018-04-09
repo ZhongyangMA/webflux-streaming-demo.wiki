@@ -218,17 +218,18 @@ Reactive Streams, on the other hand, is a specification. For Java programmers, R
 <h3>Key Attributes of Reactive Programming</h3>
 <p>The Reactive Manifesto[16] describes four key attributes of reactive systems: Responsive, Resilient, Elastic and Message Driven.</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/manifesto.png" />
-
-
 <ul>
-<li><b>Responsive（灵敏的）</b>：只要有可能，系统就会及时响应。灵敏性是系统可用性的基石，除此之外，灵敏性也意味着系统的问题可以被快速地探测和解决。具有灵敏性的系统关注做出快速和一致的响应，提供可靠和一致的服务质量。</li>
-<li><b>Resilient（可故障恢复的）</b>：在出现故障时，系统仍然可以保持响应。一个不具可恢复性的系统一旦出现故障，就会变得无法正常响应。可恢复性可以通过复制、围控、隔离和委派等方式实现。在可恢复性的系统中，故障被包含在每个组件中，各组件之间相互隔离，从而允许系统的某些部分出故障并且在不连累整个系统的前提下进行恢复。</li>
-<li><b>Elastic（可伸缩的）</b>：在不同的工作负载下，系统保持响应。系统可以根据输入的工作负载，动态地增加或减少系统使用的资源。这意味着系统在设计上可以通过分片、复制等途径来动态申请系统资源并进行负载均衡，从而去中心化，避免节点瓶颈。</li>
-<li><b>Message Driven（消息驱动的）</b>：响应式系统依赖异步消息传递机制，从而在组件之间建立边界，这些边界可以保证组件之间的松耦合、隔离性、位置透明性，还提供了以消息的形式把故障委派出去的手段。</li>
+<li><b>Responsive</b>：The system responds in a timely manner if at all possible. Responsive systems focus on providing rapid and consistent response times, establishing reliable upper bounds so they deliver a consistent quality of service.
+</li>
+<li><b>Resilient</b>：The system stays responsive in the face of failure. Isolating components from each other ensures that parts of the system can fail and recover without compromising the system as a whole.
+</li>
+<li><b>Elastic</b>：The system stays responsive under varying workload. Reactive Systems can react to changes in the input rate by increasing or decreasing the resources allocated to service these inputs.
+</li>
+<li><b>Message Driven</b>：Reactive Systems rely on asynchronous message-passing to establish a boundary between components that ensures loose coupling, isolation and location transparency.
+</li>
 </ul>
-
-
-<p>前三种属性（Responsive, Resilient, Elastic）更多的是跟你的架构选型有关，我们可以很容易理解像 microservices、Docker 和 Kubernetes 这样的技术对建立响应式系统的重要性。作为系统的开发者，我们最感兴趣的还是最后一点 Message Driven。Reactive Manifesto 提到了 Message Driven 的三个主要方面：failures at messages, back-pressure, and non-blocking。</p>
+<p>The first three attributes (Responsive, Resilient, Elastic) are more related to your architecture choices. It’s easy to see why technologies such as microservices, Docker and Kubernetes are important aspects of Reactive systems. As developers, it’s the last attribute, the Message Driven attribute, that interests us most. A few aspects of the Reactive Manifesto that do interest us are: failures at messages, back-pressure and non-blocking.
+</p>
 <p><b>Failures at messages</b>：在 Reactive 编程中，我们通常需要处理流式的信息，我们最不希望看到的是突然抛出一个异常，然后处理过程终止了。理想的解决办法是我们记下这个错误，然后开始执行某种重试或恢复的逻辑。在 Reactive Streams 中，异常是一等公民，异常不会被粗鲁地抛出，错误处理是正式建立在 Reactive Streams API 规范之内的。</p>
 <p><b>Back-pressure</b>：有没有听过这个谚语：“Drinking from the firehose”？John Thompson 在他的 What Are Reactive Streams in Java? [17] 一文中给出了非常生动的比喻，请看下图。</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/back-pressure.png" />
