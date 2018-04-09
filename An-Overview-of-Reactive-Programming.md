@@ -189,23 +189,23 @@ while (true) {
 ```
 
 <h2>Reactor Pattern</h2>
-<p>上面的代码展示的其实就是最简易的 Reactor 模式。下面我们看看 Doug Lea 大爷对 Reactor 模式的抽象、概括和总结。他把 Reactor 模式分为三种类型，分别是：Basic version, Multi-threaded version 和 Multi-reactors version[14][15]。</p>
+<p>The code example shows the simplest Reactor pattern. Now let's have a look at the summary of Reactor pattern by Doug Lea. According to his classification there're three types of Reactor pattern, they are: Single thread version, Multi-threaded version and Multi-reactors version[14][15].</p>
 
 <h3>Basic version (Single threaded)</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/reactor1.png" />
-<p>如图所示为 Reactor 模式的单线程版本，所有的 I/O 操作都在同一个 NIO 线程上面完成。<br>
-NIO 线程即是 Reactor、Acceptor 负责监听多路 socket 并 Accept 新连接，又负责分派、处理请求。对于一些小容量应用场景，可以使用单线程模型，但是对于高负载、大并发的应用却不合适。实际当中基本不会采用单线程模型。</p>
+<p>As shown in the figure, in Single thread version, all the IO operations are processed by one NIO thread.<br>
+This NIO thread is the Reactor and also the Acceptor, responsible for listening multiple socket connections and dispatching and processing all the requests. This version is quite simple and straightforward, however in some high concurrency or high load scenario, it may not be appropriate. </p>
 
 <h3>Multi-threaded version</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/reactor2.png" />
-<p>图为 Reactor 模式的多线程版本。<br>
-多线程模型中有一个专门的线程负责监听和处理所有的客户端连接，网络 IO 操作由一个 NIO 线程池负责，它包含一个任务队列和 N 个可用的线程，由这些 NIO 线程负责消息的读取、解码、编码和发送。1个 NIO 线程可以同时处理 N 条链路，但是1个链路只对应1个 NIO 线程，防止发生并发操作问题。<br>
-在绝大多数场景下，Reactor 多线程模型都可以满足性能需求。但是在更高并发连接的场景（如百万客户端并发连接），它的性能似乎不能满足需求，于是便出现了下面的多 Reactor（主从 Reactor）模型。</p>
+<p>The figure shows the multi-threaded version of Reactor pattern.<br>
+In this version, there is a specific thread which is responsible for listening and dispatching the connections. The IO operations are done by a NIO thread pool, which contains a queue of tasks and N available threads.<br>
+In most cases, the multi-threaded version is enough for the performance requirements. But in higher load scenario, it might be hard to meet the needs. Thus, there is an advanced version below: the multi-reactors version.</p>
 
 <h3>Multi-reactors version</h3>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/reactor3.png" />
-<p>如图所示为主从 Reactor 模型。<br>
-这种模型是将 Reactor 分成两部分，mainReactor 负责监听 server socket、accept 新连接，并将建立的 socket 分派给 subReactor；subReactor 负责多路分离已连接的 socket，读写网络数据；而对业务处理的功能，交给 worker 线程池来完成。</p>
+<p>The figure shows the Multi-reactors version of Reactor pattern.<br>
+In this version, the Reactor has multiple parts. The main-Reactor is responsible for listening connections, creating new channels and dispatching them to the sub-Reactors. The sub-Reactor is responsible for polling the channels and invoking the worker thread pool to execute the IO operations.</p>
 
 <h2>Reactive Programming 的核心概念</h2>
 <p>在前文相关信息的基础上，这一部分我们将进一步抽象、总结一下 Reactive Programming 的一些核心概念[16][17]。</p>
