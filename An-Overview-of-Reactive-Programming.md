@@ -278,23 +278,23 @@ public interface Processor<T, R> extends Subscriber<T>, Publisher<R> {
 <p>Reactive Streams API is only a set of interfaces and has no implementations. Project Reactor is one of the implementations. And the reactive functionality found in Spring Framework 5 is built upon Reactor 3.x. The reactive framework WebFlux relies on Reactor[18][19].</p>
 <p>Reactor has two important models, Flux<T> and Mono<T>, providing non-blocking asynchronous processing functionality with back-pressure. When the messages are produced slowly, the stream works in the push mode; When the messages are produced quickly, the stream will turns in pull mode. The Flux carries 0 to N events, it used for processing messages in a stream asynchronously. The Mono could trigger at most one event, it usually used as a notifier at the moment when the asynchronous task is finished. The Flux and the Mono can be converted to each other. Performing a counting operation on a Flux stream, the result is a Mono<Long> object. Combining two Monos together, the result will be a Flux object[20][21].</p>
 
-<h3>创建 Flux 序列的方式</h3>
+<h3>Examples of creating Flux</h3>
 
 ```java
-通过 Flux 类的静态方法，例如：
+// by static methods:
 List<String> words = Arrays.asList("aa","bb","cc","dd");
-Flux<String> listWords = Flux.fromIterable(words);    //从集合获取
-Flux<String> justWords = Flux.just("Hello","World");  //指定序列中包含的全部元素
+Flux<String> listWords = Flux.fromIterable(words);    // create from iterable collection
+Flux<String> justWords = Flux.just("Hello","World");  // specify whole elements by 'just'
 listWords.subscribe(System.out::println);
 justWords.subscribe(System.out::println);
-使用 generate() 方法生成 Flux 序列：
-generate() 方法通过同步和逐一的方式来产生 Flux 序列，通过调用 SynchronousSink 对象的 next()，complete() 和 error(Throwable) 方法来完成。
+// using generate() method to generate a Flux:
+// by invoking next(), complete() and error() of SynchronousSink, generate() generates the elements of Flux one by one synchronously. 
 Flux.generate(sink -> {
-    sink.next("Hello");   //通过 next()方法产生一个简单的值，至多调用一次
-    sink.complete();      //然后通过 complete()方法来结束该序列
+    sink.next("Hello");
+    sink.complete();
 }).subscribe(System.out::println);
-使用 create() 方法生成 Flux 序列：
-与 generate() 方法的不同之处在于所使用的是 FluxSink 对象。FluxSink 支持同步和异步的消息产生，并且可以在一次调用中产生多个元素。
+// using create() method to create a Flux sequence:
+// different with generate(), create() uses FluxSink object, which could create more than one elements in one invocation asynchronously.
 Flux.create(sink -> {
     for (int i = 0; i < 10; i++) {
         sink.next(i);
@@ -303,21 +303,22 @@ Flux.create(sink -> {
 }).subscribe(System.out::println);
 ```
 
-<h3>创建 Mono 的方式</h3>
+<h3>Examples of creating Mono</h3>
 
 ```java
-Mono 的创建方式与 Flux 类似。除了相同的几个静态方法之外，Mono 还有一些独有的静态方法。例如：
+// Besides Mono has a few methods the same as Flux, it also has its own static methods, such as:
 Mono.fromSupplier(() -> "Hello").subscribe(System.out::println);
 Mono.justOrEmpty(Optional.of("Hello")).subscribe(System.out::println);
 Mono.create(sink -> sink.success("Hello")).subscribe(System.out::println);
 ```
 
-<h3>流的操作函数</h3>
+<h3>Stream operating methods</h3>
 
 ```java
-Flux.range(1, 10).filter(i -> i % 2 == 0).subscribe(System.out::println);  // 只输出满足filter条件的元素
-Flux.just("a", "b").zipWith(Flux.just("c", "d")).subscribe(System.out::println);  // zipWith 操作符把当前流中的元素与另外一个流中的元素按照一对一的方式进行合并。
-reduce 和 reduceWith 操作符对流中包含的所有元素进行累积操作，得到一个包含计算结果的 Mono 序列。
+Flux.range(1, 10).filter(i -> i % 2 == 0).subscribe(System.out::println);  // only output elements that satisfy filter condition
+Flux.just("a", "b").zipWith(Flux.just("c", "d")).subscribe(System.out::println);  // zipWith combines elements in current
+ Stream with elements in another Stream.
+// reduce and reduceWith perform a reduce operation, which will result in an output in the form of Mono.
 Flux.range(1, 100).reduce((x, y) -> x + y).subscribe(System.out::println);
 Flux.range(1, 100).reduceWith(() -> 100, (x, y) -> x + y).subscribe(System.out::println);
 etc.
