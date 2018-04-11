@@ -323,38 +323,40 @@ Flux.range(1, 100).reduceWith(() -> 100, (x, y) -> x + y).subscribe(System.out::
 etc.
 ```
 
-<h3>消息处理</h3>
+<h3>Message Processing</h3>
 
 ```java
-当需要处理 Flux 或 Mono 中的消息时，可以通过 subscribe 方法来添加相应的订阅逻辑。例如：
-通过 subscribe()方法处理正常和错误消息：
+// When need to process the messages in Flux or Mono, we could use subscribe() to add corresponding operations, for example:
+// using subscribe() to handle normal and error messages:
 Flux.just(1, 2)
         .concatWith(Mono.error(new IllegalStateException()))
         .subscribe(System.out::println, System.err::println);
 
-出现错误时返回默认值0：
+// when error occurs, return default value:
 Flux.just(1, 2)
         .concatWith(Mono.error(new IllegalStateException()))
         .onErrorReturn(0)
         .subscribe(System.out::println);
 
-出现错误时使用另外的流：
+// when error occurs, use another stream:
 Flux.just(1, 2)
         .concatWith(Mono.error(new IllegalStateException()))
         .switchOnError(Mono.just(0))
         .subscribe(System.out::println);
 
-使用 retry 操作符进行重试：
+// when error occurs, retry it:
 Flux.just(1, 2)
         .concatWith(Mono.error(new IllegalStateException()))
         .retry(1)
         .subscribe(System.out::println);
 ```
 
-<p>以上只是简略地列举了一些 Reactor 的操作函数，更详细的介绍请见官方文档[22]。</p>
+<p>The section above only lists a few basic operating methods of Reactor. For more details please check the official documents[22]。</p>
 
-<h2>WebFlux 模块简介</h2>
-<p>WebFlux 是 Spring Framework 5 的一个新模块，包含了响应式 HTTP 和 WebSocket 的支持，另外在上层服务端支持两种不同的编程模型：第一种是 Spring MVC 中使用的基于 Java 注解的方式，第二种是基于 Java 8 的 lambda 表达式的函数式编程模型。这两种编程模型只是在代码编写方式上存在不同，它们运行在同样的反应式底层架构之上，因此在运行时是相同的。</p>
+<h2>WebFlux in Spring</h2>
+<p>WebFlux is a new module which is introduced in Spring Framework 5. It supports reactive HTTP and WebSocket.
+
+另外在上层服务端支持两种不同的编程模型：第一种是 Spring MVC 中使用的基于 Java 注解的方式，第二种是基于 Java 8 的 lambda 表达式的函数式编程模型。这两种编程模型只是在代码编写方式上存在不同，它们运行在同样的反应式底层架构之上，因此在运行时是相同的。</p>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/two-route-forms.png" />
 
 <h3>代码示例</h3>
