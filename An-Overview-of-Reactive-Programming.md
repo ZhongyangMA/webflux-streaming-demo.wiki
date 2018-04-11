@@ -354,12 +354,15 @@ Flux.just(1, 2)
 <p>The section above only lists a few basic operating methods of Reactor. For more details please check the official documents[22]。</p>
 
 <h2>WebFlux Module</h2>
-<p>WebFlux is a new module which is introduced in Spring Framework 5. It supports reactive HTTP and WebSocket.
-
-另外在上层服务端支持两种不同的编程模型：第一种是 Spring MVC 中使用的基于 Java 注解的方式，第二种是基于 Java 8 的 lambda 表达式的函数式编程模型。这两种编程模型只是在代码编写方式上存在不同，它们运行在同样的反应式底层架构之上，因此在运行时是相同的。</p>
+<p>WebFlux is a new module which is introduced in Spring Framework 5. It supports reactive HTTP and WebSocket.<br>
+Spring WebFlux provides a choice of two programming models on the reactive foundation:</p>
+<ul>
+<li>Annotated Controllers: consistent with Spring MVC, and based on the same annotations from the spring-web module. </li>
+<li>Functional Endpoints: lambda-based, lightweight, functional programming model. Think of this as a small library or a set of utilities that an application can use to route and handle requests.</li>
+</ul>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/two-route-forms.png" />
 
-<h3>代码示例</h3>
+<h3>Eaxmple codes</h3>
 
 ```java
 1. 首先，引入 parent ：
