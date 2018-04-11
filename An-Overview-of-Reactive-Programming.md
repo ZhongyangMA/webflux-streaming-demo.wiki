@@ -284,7 +284,7 @@ public interface Processor<T, R> extends Subscriber<T>, Publisher<R> {
 // by static methods:
 List<String> words = Arrays.asList("aa","bb","cc","dd");
 Flux<String> listWords = Flux.fromIterable(words);    // create from iterable collection
-Flux<String> justWords = Flux.just("Hello","World");  // specify whole elements by 'just'
+Flux<String> justWords = Flux.just("Hello","World");  // specify the elements by 'just'
 listWords.subscribe(System.out::println);
 justWords.subscribe(System.out::println);
 // using generate() method to generate a Flux:
@@ -306,7 +306,7 @@ Flux.create(sink -> {
 <h3>Examples of creating Mono</h3>
 
 ```java
-// Besides Mono has a few methods the same as Flux, it also has its own static methods, such as:
+// Besides Mono has a few methods the same with Flux, it also has its own static methods, such as:
 Mono.fromSupplier(() -> "Hello").subscribe(System.out::println);
 Mono.justOrEmpty(Optional.of("Hello")).subscribe(System.out::println);
 Mono.create(sink -> sink.success("Hello")).subscribe(System.out::println);
@@ -316,8 +316,7 @@ Mono.create(sink -> sink.success("Hello")).subscribe(System.out::println);
 
 ```java
 Flux.range(1, 10).filter(i -> i % 2 == 0).subscribe(System.out::println);  // only output elements that satisfy filter condition
-Flux.just("a", "b").zipWith(Flux.just("c", "d")).subscribe(System.out::println);  // zipWith combines elements in current
- Stream with elements in another Stream.
+Flux.just("a", "b").zipWith(Flux.just("c", "d")).subscribe(System.out::println);  // zipWith combines elements in current Stream with elements in another Stream.
 // reduce and reduceWith perform a reduce operation, which will result in an output in the form of Mono.
 Flux.range(1, 100).reduce((x, y) -> x + y).subscribe(System.out::println);
 Flux.range(1, 100).reduceWith(() -> 100, (x, y) -> x + y).subscribe(System.out::println);
