@@ -362,10 +362,10 @@ Spring WebFlux provides a choice of two programming models on the reactive found
 </ul>
 <img src="https://github.com/ZhongyangMA/images/blob/master/webflux-streaming-demo/two-route-forms.png" />
 
-<h3>Eaxmple codes</h3>
+<h3>Example codes</h3>
 
 ```java
-1. 首先，引入 parent ：
+// 1. firstly, introduce the parent:
 <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
@@ -373,13 +373,13 @@ Spring WebFlux provides a choice of two programming models on the reactive found
     <relativePath/> <!-- lookup parent from repository -->
 </parent>
 
-2. 引入 WebFlux 依赖：
+// 2. introduce WebFlux dependency:
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-webflux</artifactId>
 </dependency>
 
-3. 入口文件跟普通的 Spring Boot 项目一样：
+// 3. the entrance is the same with ordinary Spring Boot application:
 @SpringBootApplication
 public class Application {
     public static void main(String[] args) {
@@ -387,7 +387,7 @@ public class Application {
     }
 }
 
-4. 创建 RouterFunction 风格的路由：
+// 4. Functional style route:
 @Configuration
 public class Routes {
     @Bean
@@ -400,7 +400,7 @@ public class Routes {
     }
 }
 
-5. 创建 Spring MVC 注解风格的路由：
+// 5. Annotated Controller style route:
 @RestController
 public class ReactiveController {
     @GetMapping("/hello_world")
@@ -410,11 +410,11 @@ public class ReactiveController {
 }
 ```
 
-<p>Reactive Controller 操作的是异步的 ServerHttpRequest 和 ServerHttpResponse，而不再是 Spring MVC 里的 HttpServletRequest 和 HttpServletResponse。Mono 和 Flux 是异步的，当流中的数据没有就绪时，方法也能立即返回（返回的是对象引用）。当数据就绪后，web server 会扫描到这个就绪事件。[23][24]</p>
-<p>更加详细完整的示例代码请见：
+<p>Reactive Controller operates the asynchronous ServerHttpRequest and ServerHttpResponse, rather than HttpServletRequest and HttpServletResponse in Spring MVC. Mono and Flux are asynchronous, the function returns the reference of Flux or Mono object immediately even though the data is not ready. By polling channels, web server will find and process it when the data in Flux or Mono is ready[23][24].</p>
+<p>For more detailed code examples, please check:
 <a href="https://github.com/ZhongyangMA/webflux-streaming-demo">https://github.com/ZhongyangMA/webflux-streaming-demo</a></p>
 
-<h1>参考文献</h1>
+<h1>References</h1>
 [1] Spring Boot 2.0 Release Notes: <a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.0-Release-Notes">https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-2.0-Release-Notes</a><br>
 [2] What's New in Spring Framework 5.x: <a href="https://github.com/spring-projects/spring-framework/wiki/What%27s-New-in-Spring-Framework-5.x">https://github.com/spring-projects/spring-framework/wiki/What%27s-New-in-Spring-Framework-5.x</a><br>
 [3] Reactive Programming vs. Reactive stream: <a href="https://www.tuicool.com/articles/UZfMB3M">https://www.tuicool.com/articles/UZfMB3M</a><br>
