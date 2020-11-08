@@ -1,1 +1,1 @@
-Please visit: ![An Overview of Reactive Programming](https://zhongyangma.github.io/archivers/An-Overview-of-Reactive-Programming)
+Please visit: [An Overview of Reactive Programming](https://zhongyangma.github.io/archivers/An-Overview-of-Reactive-Programming)
